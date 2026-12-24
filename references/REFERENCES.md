@@ -71,12 +71,20 @@ Noah Davis, Maksim E. Shirokov, and Mark M. Wilde, **Energy-constrained two-way 
 - Pinpoint: Sec. IV, Eq. (101), and Theorem 4, Eqs. (139)–(141); Proposition 1 gives the finite-block weak converse for approximate private-state generation.
 - Role: the imported adaptive weak-converse theorem. The [converse](../science/converse.md) checks its Gibbs-observable and finite-output-entropy conditions and supplies the channel-specific entropy bound. The average-energy framework itself is inherited.
 
+## SS2008
+
+Graeme Smith and John A. Smolin, **Additive Extensions of a Quantum Channel**, IEEE Information Theory Workshop (2008), 368–372.
+
+- [DOI 10.1109/ITW.2008.4578688](https://doi.org/10.1109/ITW.2008.4578688) · [arXiv:0712.2471](https://arxiv.org/abs/0712.2471)
+- Theorem 3 and Lemma 4 in the preprint supply the [degradable-extension strategy](../science/quantum-capacity.md#a-degradable-extension-for-the-upper-bound). The optical residue schedule establishes tightness for this channel.
+
 ## WildeQi2018
 
 Mark M. Wilde and Haoyu Qi, **Energy-constrained private and quantum capacities of quantum channels**, *IEEE Transactions on Information Theory* **64**(12), 7802–7827 (2018).
 
 - [DOI 10.1109/TIT.2018.2854766](https://doi.org/10.1109/TIT.2018.2854766) · [arXiv:1609.01997](https://arxiv.org/abs/1609.01997)
 - Theorems 1, 2 and 5 and Eq. (164) justify the regularized coherent-information lower bound for unassisted communication under mean input energy. The [crossover proof](../science/critical-crossover.md) applies it to a fixed schedule of residue subspaces.
+- Theorem 3, Eq. (204), gives the [constrained degradable-channel converse](../science/quantum-capacity.md#a-degradable-extension-for-the-upper-bound) under the Gibbs and finite-output-entropy conditions.
 
 ## Michael2016
 

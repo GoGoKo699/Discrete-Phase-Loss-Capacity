@@ -148,6 +148,8 @@ The infimum of the empty set is infinity. Achievability below is proved with a s
 
 Write $`Q(\eta,J,E)`$ for the quantum communication capacity at the same unconditional average input energy. The encoder and decoder may act jointly on their own coding blocks, with no shared entanglement or auxiliary classical communication between them. The transmission error tends to zero as the number of uses tends to infinity. A fixed public schedule of residue subspaces is part of the code. Thus $`Q\le Q_2\le K`$ under the common energy constraint. [Energy-constrained coding theorem](../references/REFERENCES.md#wildeqi2018)
 
+For the exact cyclic alphabet followed by pure loss, the [finite unassisted capacity](quantum-capacity.md#exact-capacity-at-finite-alphabet-size) optimizes a difference of count uncertainties. At fixed loss below one half, the [large-alphabet theorem](quantum-capacity.md#when-the-alphabet-grows) gives the limiting unassisted rate at quadratic energy. The corresponding exact two-way rate at fixed loss is unknown here.
+
 ## Entropy notation
 
 Write $`H`$ for Shannon entropy and $`S`$ for von Neumann entropy. Define

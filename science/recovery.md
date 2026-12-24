@@ -151,7 +151,7 @@ s\sum_jR_j^\dagger R_j\le I_{\mathcal H}.
 \qquad\text{(5)}
 ```
 
-The success maps are trace nonincreasing and can be completed by a failure map with effect $`I-s\sum_jR_j^\dagger R_j`$. For example, the failure map can place its trace weight in a separate failure flag. Since each diagonal Gram block is the identity, a Rayleigh quotient supported on one block equals one; therefore $`0\lt s\le1`$.
+The success maps are trace nonincreasing and can be completed by a failure map with effect $`I-s\sum_{j} R_{j}^\dagger R_{j}`$. For example, the failure map can place its trace weight in a separate failure flag. Since each diagonal Gram block is the identity, a Rayleigh quotient supported on one block equals one; therefore $`0\lt s\le1`$.
 
 Substitution of (4) into (1) gives (3). The proof is an operator identity, so reference correlations are preserved without any additional hypothesis. ∎
 

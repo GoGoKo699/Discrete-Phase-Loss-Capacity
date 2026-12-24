@@ -1,6 +1,6 @@
 # Photon energy, discrete phase noise and loss
 
-An unknown optical phase can be harmless to a suitable number-state encoding when it takes values in a finite cyclic group. Photon loss changes how much energy that protection costs. The fixed-loss theorem gives the energy order for maintaining a two-way quantum or key rate. The critical-loss theorem gives an exact common limit for unassisted quantum, two-way quantum and two-way key communication.
+An unknown optical phase can be harmless to a suitable number-state encoding when it takes values in a finite cyclic group. Photon loss changes how much energy that protection costs. The fixed-loss theorem gives the energy order for maintaining a two-way quantum or key rate. The [unassisted capacity](quantum-capacity.md) is an optimization over photon-number laws at every finite alphabet size. For fixed loss below one half, Gaussian count uncertainties determine the optimal packet rates and the leading energy constant. The critical-loss theorem gives an exact common limit for unassisted quantum, two-way quantum and two-way key communication.
 
 The main statement is
 
@@ -25,8 +25,9 @@ Independent phase jitter changes which Fock-level separations retain coherence. 
 3. [Recovery](recovery.md) builds a physical heralded map on displaced finite-Fock subspaces. Its success event preserves arbitrary entangled data exactly. The overlap estimate remains uniform as the phase alphabet grows.
 4. [Rate and energy](rate_energy.md) combines the recovery with finite-support reverse hashing. It proves the quadratic energy law, the exact lossless result and the fixed-alphabet unconstrained capacity statement.
 5. [Critical photon-loss crossover](critical-crossover.md) bounds the value of two-way assistance at finite alphabet size and evaluates the common limit when the loss probability shrinks.
-6. [Critical displacement](critical-displacement.md) proves the finite-alphabet gap bound and the energy-constrained limit with weak Gaussian displacement.
-7. [Phase jitter](phase-jitter.md) proves the fixed-loss harmonic criterion, gives a two-level protocol at typical loss, and incorporates the angular environment tag into the exact weak-noise limit.
-8. [Interpretation](interpretation.md) explains the mechanisms, the noncommuting limits and the operational scope.
+6. [Quantum capacity](quantum-capacity.md) obtains the finite unassisted formula by sending a scheduled residue and matching a degradable extension. It derives the limiting rate from local number packets, controls rare bright tails and quantifies the value of changing the intensity across uses.
+7. [Critical displacement](critical-displacement.md) proves the finite-alphabet gap bound and the energy-constrained limit with weak Gaussian displacement.
+8. [Phase jitter](phase-jitter.md) proves the fixed-loss harmonic criterion, gives a two-level protocol at typical loss, and incorporates the angular environment tag into the exact weak-noise limit.
+9. [Interpretation](interpretation.md) explains the mechanisms, the noncommuting limits and the operational scope.
 
 The [related-work account](../references/RELATED_WORK.md) separates the communication theorem from established lossy metrology, phase-noise coding and pure-loss capacity results. The [verification guide](../verification/README.md) describes finite checks of the entropy and recovery calculations; the universal statements rest on the written proofs and their cited dependencies.

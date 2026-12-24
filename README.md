@@ -1,8 +1,8 @@
 # Discrete Phase Noise and Photon Loss
 
-**How much light is needed to communicate quantum information through an unknown optical phase?** For an optical mode with independently redrawn cyclic phase noise, fixed partial photon loss changes the required mean input energy from linear to quadratic in the number of possible phases. When the loss probability shrinks inversely with the alphabet size, an exact limiting capacity describes the crossover.
+**How much light is needed to communicate quantum information through an unknown optical phase?** For an optical mode with independently redrawn cyclic phase noise, fixed partial loss raises the cost of a positive assisted rate from linear to quadratic in the alphabet size. Without classical assistance, the [exact quantum capacity](science/quantum-capacity.md) compares what the receiver and the loss environment each learn about photon number. Above half transmission this also determines the leading energy constant.
 
-Let $`J`$ equally spaced phase shifts be equally likely on each channel use, and let $`\eta`$ be the photon transmissivity. The energy $`E`$ is the unconditional mean number of input photons per use, including the carrier and failed attempts. Arbitrary local operations and public two-way classical communication are allowed.
+Let $`J`$ equally spaced phase shifts be equally likely on each channel use, and let $`\eta`$ be the photon transmissivity. The energy $`E`$ is the unconditional mean number of input photons per use, including the carrier and failed attempts. The table concerns protocols with arbitrary local operations and public two-way classical communication.
 
 | Channel | Energy needed for a fixed positive rate |
 |---|---|
@@ -37,6 +37,21 @@ F_\lambda(e)=\sup_{\mathbb E[A+U]\le e} H(U\mid L,A),
 
 The receiver can infer the loss count modulo the alphabet size from the received number residue. This leaves an ambiguity with entropy at most $`g(q_J E/J)`$, which vanishes in this regime. The achievability code schedules its input residues in advance and uses the transmitted mode itself. [Proof and two-level example](science/critical-crossover.md)
 
+## How much survives without assistance?
+
+For the exact cyclic alphabet, write $`N`$ for the input photon number, $`r=N\bmod J`$, $`L`$ for the binomial loss count and $`B=N-L`$. At transmissivity $`\eta\ge1/2`$, the unassisted quantum capacity is
+
+```math
+Q=\sup_{\mathbb E N\le E}
+\left[H(N\mid L,r)-H(N\mid B,r)\right].
+```
+
+Below half transmission it vanishes. A converse gives the receiver a copy of the input residue. The sender achieves the rate without a flag by scheduling residue classes in advance. At two phases and 75% transmission, an equal mixture of vacuum and two photons gives 0.56501 qubits per use.
+
+When $`Jq_J\to\infty`$, a budget of $`e q_J J^2`$ gives an exact limiting rate for fixed or converging loss up to one half. Uniform packets of allowed photon numbers achieve it by sharing the budget across different intensities. At low scaled budgets, [occasional bright packets and vacuum](science/quantum-capacity.md#why-sending-occasional-bright-packets-can-be-optimal) are optimal. For example, at 25% loss and scaled budget 0.05, a bright packet on one use in ten more than triples the limiting rate of a single packet centered at the same overall mean. If loss tends to zero in this regime, two-way assistance has vanishing value.
+
+[Exact finite capacity](science/quantum-capacity.md#exact-capacity-at-finite-alphabet-size) · [Limiting rate](science/quantum-capacity.md#when-the-alphabet-grows) · [Energy constant](science/quantum-capacity.md#the-leading-energy-constant)
+
 ## What changes under weak Gaussian displacement
 
 Independent displacement of variance of order $`1/J`$ preserves a positive rate at linear energy and changes the limiting capacity. Bob can infer the net photon-number shift up to a vanishing ambiguity. Within the environment, different loss and gain histories that give the same shift can still carry information about the input. Accounting for these coherent histories yields one limiting capacity for unassisted quantum communication, two-way entanglement generation and two-way secret key. The optimized rate is strictly below the prediction obtained from the shift alone.
@@ -59,7 +74,8 @@ Start with the [scientific overview](science/README.md), then follow the route m
 | Why can arbitrary encodings and rare bright pulses not improve the energy order? | [Converse](science/converse.md) |
 | How can recovery distinguish phase branches without measuring the data? | [Exact recovery construction](science/recovery.md) |
 | How do the bounds give matching rates, the lossless benchmark and the infinite-energy limit? | [Rate and energy](science/rate_energy.md) |
-| When does unassisted quantum communication reach the two-way limit? | [Critical photon-loss crossover](science/critical-crossover.md) |
+| How much can be sent without feedback at fixed loss? | [Quantum capacity and optimal number packets](science/quantum-capacity.md) |
+| How does a bounded mean loss count affect the limiting rate? | [Critical photon-loss crossover](science/critical-crossover.md) |
 | Why can channels with the same photon-number transitions have different capacities? | [Critical displacement](science/critical-displacement.md) |
 | Which residual phase laws support communication after loss? | [Phase jitter and surviving harmonics](science/phase-jitter.md) |
 | What is the physical meaning, and which limits do not commute? | [Interpretation](science/interpretation.md) |
@@ -79,15 +95,16 @@ python3 -m pip install -r verification/requirements.txt
 python3 verification/check_theorem.py
 python3 verification/check_critical_displacement.py
 python3 verification/check_phase_jitter.py
+python3 verification/check_quantum_capacity.py
 ```
 
-The deterministic suite checks the conditional-entropy calculations, arbitrary-reference branches, displacement matrix elements, the heralded recovery and the finite-alphabet loss-count calculation. The displacement check reproduces the binary coherent-information calculation and its finite-alphabet alias cost. The jitter check evaluates binomial loss windows and phase-tag overlaps. The all-input and asymptotic statements follow from the proofs. [Verification guide](verification/README.md)
+The deterministic suite checks the conditional-entropy calculations, arbitrary-reference branches, displacement matrix elements, the heralded recovery and the finite-alphabet loss-count calculation. The displacement check reproduces the binary coherent-information calculation and its finite-alphabet alias cost. The jitter check evaluates binomial loss windows and phase-tag overlaps. The packet check compares physical output spectra with count entropies, tests the residue extension and evaluates the limiting packet formula. The all-input and asymptotic statements follow from the proofs. [Verification guide](verification/README.md)
 
 ## Scope
 
 The nominal phase alphabet and any residual phase law are known. The realized phases are hidden and independently redrawn on every use. There is no additional transmitted reference mode or initial shared entanglement. The constructions allow arbitrary local quantum operations, including number-selective measurements. Hardware costs for these operations are outside the channel-use and photon budgets.
 
-The quadratic energy law for target rates below the pure-loss capacity applies to the exact cyclic alphabet at fixed positive loss. The jitter criterion decides whether a positive rate survives at quadratic energy. The exact critical limits take the ordinary coding limit first for each channel, then grow the alphabet with linear mean input energy.
+The quadratic energy law for target rates below the pure-loss capacity applies to the exact cyclic alphabet at fixed positive loss. The jitter criterion decides whether a positive rate survives at quadratic energy. All joint limits take the ordinary coding limit first at each channel and budget. The exact unassisted formula assumes pure loss and a precise cyclic alphabet. Exact two-way capacity at fixed positive loss and finite energy remains open.
 
 ## Purpose and contact
 
