@@ -115,10 +115,16 @@ If the transmitter uses a known input number residue, measuring the received res
 
 At $`E=eJ`$, there are three regimes. If $`Jq_J\to0`$, the capacities approach the lossless value $`g(e)`$. If $`Jq_J\to\lambda`$ for finite positive $`\lambda`$, the Poisson loss count carries partial information about the encoded index. The resulting posterior entropy gives the exact optimized limit. If $`Jq_J\to\infty`$, the same linear photon budget gives a vanishing rate by the lost-count converse. [Critical crossover proof](critical-crossover.md)
 
+## Beyond a bounded number of lost photons
+
+When $`Jq_J\to\infty`$, choose the budget $`e q_JJ^2`$. Two neighboring allowed levels differ by $`J`$ photons, so the means of their loss counts differ by $`q_JJ`$. At input number near $`x q_JJ^2`$, the standard deviation of that count is about $`q_JJ\sqrt{\eta_J x}`$. Thus a loss count can locate the input on the scale of a few lattice steps even though many photons are lost. The received count has the same fluctuations but a larger spacing of its means when more than half the light gets through.
+
+The [packet theorem](quantum-capacity.md) expresses the rate as the difference of the corresponding integer ambiguities. For vanishing loss, the receiver ambiguity goes to zero. At fixed partial loss below one half, it persists and has to be subtracted. A predetermined schedule can concentrate energy into brighter transmissions, so the limiting capacity uses the best average of packet rates at the stated mean cost.
+
 ## Boundaries of the result
 
 The exact phase atoms, their independence across uses and the known alphabet are part of the channel. A phase common to many uses creates a memory channel with different protected subspaces and different capacities. A separately transmitted noiseless reference or additional optical degree of freedom also changes the resource model.
 
 Local operations are unrestricted. The carrier energy is fully counted, while the implementation time, local laboratory energy, control precision and gate complexity of the non-Gaussian recovery are not optimized. The code is an existence construction for the stated capacity model. Its robustness to continuous perturbations of the phase alphabet remains a separate question.
 
-The fixed-loss energy theorem and the exact linear-energy crossover concern different limiting regimes. The finite-alphabet bounds can differ at positive loss. The optimal rate at fixed energy and very low transmissivity remains open in this account.
+At transmission of one half or less, unassisted quantum capacity is zero. Two-way communication can still achieve a positive rate for any finite alphabet, positive transmission and positive mean energy. Its exact fixed-loss capacity at finite energy remains open here.

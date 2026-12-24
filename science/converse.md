@@ -72,7 +72,7 @@ For any pure input $`|\psi\rangle_{RA}`$, expand in the input Fock basis:
 p_n=\langle\xi_n|\xi_n\rangle.
 ```
 
-The vectors $`|\xi_n\rangle`$ are unnormalized and need not be orthogonal. Suppose $`\sum_nnp_n\le E`$. Introduce classical random variables with law
+The vectors $`|\xi_n\rangle`$ are unnormalized and need not be orthogonal. Suppose $`\sum_{n} n p_{n}\le E`$. Introduce classical random variables with law
 
 ```math
 \mathsf N\sim p,

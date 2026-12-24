@@ -16,6 +16,7 @@ python -m pip install -r verification/requirements.txt
 python verification/check_theorem.py
 python verification/check_critical_displacement.py
 python verification/check_phase_jitter.py
+python verification/check_quantum_capacity.py
 ```
 
 The base theorem checker uses the fixed seed `20261105`, takes about one second
@@ -23,6 +24,23 @@ in the recorded environment, and writes `verification/results.json`. An
 alternative output path can be supplied with `--output`. No network or
 external data are needed after installing the dependencies. The base checker
 stops at the first failed check and records **159 checks** on a successful run.
+
+## Quantum capacity and number packets
+
+[check_quantum_capacity.py](check_quantum_capacity.py) tests the [unassisted formula and packet limit](../science/quantum-capacity.md) in four ways.
+
+- It constructs the joint state of a reference, receiver, lost mode and random-phase label at two phases and 75% transmission. The reduced spectra agree with the exact count probabilities and give 0.565006607192 qubits per use for the chosen two-level input, within $`10^{-12}`$ of the posterior calculation.
+- For a mixed eight-level state with complex coherences, it traces out a residue copy and compares the output with explicit phase averaging. At transmissions 0.25, 0.5, 0.75 and 1 it checks the appropriate degrading direction by a second beamsplitter, within $`10^{-13}`$ per matrix element. Where the receiver degrades to the environment, it checks that the phase average preserves or increases coherent information.
+- It checks the integer boundary count for shifted packets, including negative estimates. For the variances in the example it integrates Gaussian posterior entropies and compares with the wrapped-density formula within $`10^{-10}`$ bits. The numerical integration sums integer shifts from −12 through 12.
+- At loss probability 0.25 and scaled energy 0.5, it builds the two binomial count distributions for uniform packets of consecutive residue-zero levels. The numerical sums use windows extending 11 standard deviations on each side, checking total mass to $`10^{-8}`$. The rates below are regression targets within $`2\times10^{-6}`$ bits.
+
+| Phase count | Packet width | Input rate in qubits per use |
+|---:|---:|---:|
+| 1024 | 8 | 1.111791 |
+| 2048 | 32 | 1.238769 |
+| 4096 | 64 | 1.260353 |
+
+The local Gaussian packet limit is about 1.282597 qubits per use. The finite examples vary both parameters and illustrate the approach. The proof first takes the alphabet size to infinity at fixed packet width and then increases the width. None of these numerical rates optimizes over all photon distributions.
 
 ## Weak displacement check
 
@@ -211,8 +229,9 @@ theorems, not on these simulations.
 
 These checks concern one use at a time and selected finite priors. The limits of
 capacity as loss and alphabet size vary follow from the exact theorem. Efficient
-recovery hardware, correlated phases, and optimal energy constants lie outside
-the tested models.
+recovery hardware and correlated phases lie outside the tested models. The
+leading unassisted energy constant follows by inverting the analytically
+optimized limiting curve.
 
 ## Hosted mathematical display
 
