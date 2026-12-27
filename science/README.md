@@ -28,6 +28,8 @@ Independent phase jitter changes which Fock-level separations retain coherence. 
 6. [Quantum capacity](quantum-capacity.md) obtains the finite unassisted formula by sending a scheduled residue and matching a degradable extension. It derives the limiting rate from local number packets, controls rare bright tails and quantifies the value of changing the intensity across uses.
 7. [Critical displacement](critical-displacement.md) proves the finite-alphabet gap bound and the energy-constrained limit with weak Gaussian displacement.
 8. [Phase jitter](phase-jitter.md) proves the fixed-loss harmonic criterion, gives a two-level protocol at typical loss, and incorporates the angular environment tag into the exact weak-noise limit.
-9. [Interpretation](interpretation.md) explains the mechanisms, the noncommuting limits and the operational scope.
+9. [Photon efficiency](photon-efficiency.md) separates uncertainty about vacuum from uncertainty inside a packet. This determines the leading unassisted rate even as the scaled input budget goes to zero.
+10. [Finite-block delivery](finite-block.md) uses a subspace with exactly 4,000 photons, decouples the loss environment and converts the estimate into a worst-case guarantee for arbitrary references.
+11. [Interpretation](interpretation.md) explains the mechanisms, the noncommuting limits and the operational scope.
 
 The [related-work account](../references/RELATED_WORK.md) separates the communication theorem from established lossy metrology, phase-noise coding and pure-loss capacity results. The [verification guide](../verification/README.md) describes finite checks of the entropy and recovery calculations; the universal statements rest on the written proofs and their cited dependencies.

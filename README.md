@@ -46,11 +46,23 @@ Q=\sup_{\mathbb E N\le E}
 \left[H(N\mid L,r)-H(N\mid B,r)\right].
 ```
 
-Below half transmission it vanishes. A converse gives the receiver a copy of the input residue. The sender achieves the rate without a flag by scheduling residue classes in advance. At two phases and 75% transmission, an equal mixture of vacuum and two photons gives 0.56501 qubits per use.
+Below half transmission it vanishes. A converse gives the receiver a copy of the input residue. The sender achieves the rate without a flag by scheduling residue classes in advance. At two phases and 75% transmission, a quantum code with equal marginal weights on vacuum and two photons achieves 0.56501 qubits per use in the coding limit.
 
-When $`Jq_J\to\infty`$, a budget of $`e q_J J^2`$ gives an exact limiting rate for fixed or converging loss up to one half. Uniform packets of allowed photon numbers achieve it by sharing the budget across different intensities. At low scaled budgets, [occasional bright packets and vacuum](science/quantum-capacity.md#why-sending-occasional-bright-packets-can-be-optimal) are optimal. For example, at 25% loss and scaled budget 0.05, a bright packet on one use in ten more than triples the limiting rate of a single packet centered at the same overall mean. If loss tends to zero in this regime, two-way assistance has vanishing value.
+At that same operating point, a [finite code](science/finite-block.md) sends **1,400 qubits in 4,000 modes** with exactly 4,000 photons. The worst-case trace distance, including an arbitrary reference, is below $`4\times10^{-5}`$. No messages, postselection or shared entanglement are needed. The proof establishes existence with unrestricted local processing.
+
+When $`Jq_J\to\infty`$, a budget of $`e q_J J^2`$ gives an exact limiting rate for fixed or converging loss up to one half. Uniform packets of allowed photon numbers achieve it by sharing the budget across different intensities. At sufficiently small **fixed** scaled budgets above half transmission, [occasional bright packets and vacuum](science/quantum-capacity.md#why-sending-occasional-bright-packets-can-be-optimal) are optimal. For example, at 25% loss and scaled budget 0.05, a bright packet on one use in ten more than triples the limiting rate of a single packet centered at the same overall mean. If loss tends to zero in this regime, two-way assistance has vanishing value.
 
 [Exact finite capacity](science/quantum-capacity.md#exact-capacity-at-finite-alphabet-size) · [Limiting rate](science/quantum-capacity.md#when-the-alphabet-grows) · [Energy constant](science/quantum-capacity.md#the-leading-energy-constant)
+
+## When a rare pulse beats a bright packet
+
+Fix $`1/2\lt\eta\lt1`$, put $`q=1-\eta`$ and let $`e=E/(qJ^2)`$ shrink to zero as $`J`$ grows. The [photon-efficiency law](science/photon-efficiency.md) compares the best bright-packet rate per scaled photon $`a`$ with a code using vacuum and the first protected level $`J`$.
+
+```math
+Q\sim e\max\{a,\ qJ\eta^J\log_2(1/e)\}.
+```
+
+At fixed positive mean energy, occasional bright packets win. At extremely low energies, even the small probability $`\eta^J`$ that a pulse passes without loss matters. The second term wins when the logarithm of the inverse budget is large enough. If the term inside the maximum diverges, the same leading rate holds for two-way entanglement and secret key at **any** fixed partial transmission.
 
 ## What changes under weak Gaussian displacement
 
@@ -75,6 +87,8 @@ Start with the [scientific overview](science/README.md), then follow the route m
 | How can recovery distinguish phase branches without measuring the data? | [Exact recovery construction](science/recovery.md) |
 | How do the bounds give matching rates, the lossless benchmark and the infinite-energy limit? | [Rate and energy](science/rate_energy.md) |
 | How much can be sent without feedback at fixed loss? | [Quantum capacity and optimal number packets](science/quantum-capacity.md) |
+| When should the code use vacuum and a rare pulse? | [Shrinking budgets and fixed alphabets](science/photon-efficiency.md) |
+| What error is possible for an unknown register at fixed block length? | [Finite-block delivery](science/finite-block.md) |
 | How does a bounded mean loss count affect the limiting rate? | [Critical photon-loss crossover](science/critical-crossover.md) |
 | Why can channels with the same photon-number transitions have different capacities? | [Critical displacement](science/critical-displacement.md) |
 | Which residual phase laws support communication after loss? | [Phase jitter and surviving harmonics](science/phase-jitter.md) |
@@ -96,9 +110,10 @@ python3 verification/check_theorem.py
 python3 verification/check_critical_displacement.py
 python3 verification/check_phase_jitter.py
 python3 verification/check_quantum_capacity.py
+python3 verification/check_photon_efficiency.py
 ```
 
-The deterministic suite checks the conditional-entropy calculations, arbitrary-reference branches, displacement matrix elements, the heralded recovery and the finite-alphabet loss-count calculation. The displacement check reproduces the binary coherent-information calculation and its finite-alphabet alias cost. The jitter check evaluates binomial loss windows and phase-tag overlaps. The packet check compares physical output spectra with count entropies, tests the residue extension and evaluates the limiting packet formula. The all-input and asymptotic statements follow from the proofs. [Verification guide](verification/README.md)
+The deterministic suite checks the conditional-entropy calculations, arbitrary-reference branches, displacement matrix elements, the heralded recovery and the finite-alphabet loss-count calculation. The displacement check reproduces the binary coherent-information calculation and its finite-alphabet alias cost. The jitter check evaluates binomial loss windows and phase-tag overlaps. The packet check compares physical output spectra with count entropies, tests the residue extension and evaluates the limiting packet formula. The photon-efficiency check compares vacuum posteriors and packet errors, then evaluates spectral tails and decoupling for the finite code. The all-input and asymptotic statements follow from the proofs. [Verification guide](verification/README.md)
 
 ## Scope
 

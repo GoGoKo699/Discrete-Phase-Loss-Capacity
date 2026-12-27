@@ -2,7 +2,7 @@
 
 [Learning overview](README.md) · [Holevo bridge](HOLEVO_BRIDGE.md) · [Scientific account](../science/README.md)
 
-How much mean photon energy is needed to keep a fixed communication rate as the number of possible phase rotations grows? The route connects one optical mode, the adaptive converse and a counted carrier construction at fixed loss. It then asks which photon-number coherences survive angular jitter, how to compute the unassisted capacity for exact cyclic noise, and why the appropriate count model changes with the loss scale. The [model](../science/model.md), [fixed-rate theorem](../science/rate_energy.md#theorem-3-fixed-rate-photon-energy) and [phase-jitter theorem](../science/phase-jitter.md) give the precise statements.
+How much mean photon energy is needed to keep a fixed communication rate as the number of possible phase rotations grows? The route connects one optical mode, the adaptive converse and a counted carrier construction at fixed loss. It then asks which photon-number coherences survive angular jitter, how to compute the unassisted capacity for exact cyclic noise, how a finite code protects an unknown register and why both the energy and loss scales matter. The [model](../science/model.md), [fixed-rate theorem](../science/rate_energy.md#theorem-3-fixed-rate-photon-energy) and [phase-jitter theorem](../science/phase-jitter.md) give the precise statements.
 
 The educational anchor is **Alexander S. Holevo, *Quantum Systems, Channels, Information: A Mathematical Introduction*, second revised and expanded edition (2019)**. The [reading map](HOLEVO_BRIDGE.md#reading-map) identifies the textbook sections used below.
 
@@ -294,18 +294,18 @@ The 12/18 allocation reflects these two bodies of work. The background phase end
 - **Central question:** Why can a residue known in advance match the rate obtained by giving the receiver an extra flag?
 - **Understanding target:** Use the known input residue to infer $`L\bmod J`$ from the output residue without resolving individual photon numbers. Derive the fixed-residue coherent information as the difference between two conditional entropies. Construct the two residue copies in the extension, show which output degrades to the other and justify the phase average. Recover the upper bound by a predetermined schedule of input residues.
 - **Dependencies and story role:** [M03](#m03), [M04](#m04), [M06](#m06), [M07](#m07), [M09](#m09), [M14](#m14), [M21](#m21), [M24](#m24). The exact cyclic model returns to the residue spaces used in the lossless benchmark.
-- **Conceptual connection:** The receiver's own count uncertainty reduces the unassisted rate. Compare the two zero-count posteriors at 75% transmission.
-- **Sources:** [Two counts and a packet](HOLEVO_BRIDGE.md#two-counts-and-a-packet), [residue coherent information](../science/critical-crossover.md#what-the-receiver-learns) and [finite capacity](../science/quantum-capacity.md#exact-capacity-at-finite-alphabet-size).
+- **Conceptual connection:** The receiver's own count uncertainty reduces the unassisted rate. Compare the two zero-count posteriors at 75% transmission. Explain how a fixed total photon count, decoupling and restriction to half the code space give a finite guarantee for every reference input.
+- **Sources:** [Two counts and a packet](HOLEVO_BRIDGE.md#two-counts-and-a-packet), [residue coherent information](../science/critical-crossover.md#what-the-receiver-learns), [finite capacity](../science/quantum-capacity.md#exact-capacity-at-finite-alphabet-size) and [4,000-mode delivery](../science/finite-block.md).
 
 ### M29
 
-**From a binomial count to two limiting laws**
+**How the count law changes with energy and loss**
 
 - **Central question:** Why do photon counts give a Poisson limit at one energy scale and a Gaussian packet problem at another?
-- **Understanding target:** At $`E=eJ`$ and bounded convergent $`Jq_J`$, derive the Poisson observation after a uniform entropy-tail estimate. At $`E=e q_J J^2`$ and diverging $`Jq_J`$, derive both count variances in lattice units. Explain how translating a packet improves its entropy difference, why random packet boundaries control rare bright inputs, and when sharing the budget between intensities helps. Identify which assumption makes the assistance gap vanish.
+- **Understanding target:** At $`E=eJ`$ and bounded convergent $`Jq_J`$, derive the Poisson observation after a uniform entropy-tail estimate. At $`E=e q_J J^2`$ and diverging $`Jq_J`$, derive both count variances in lattice units. Explain how translating a packet improves its entropy difference, why random packet boundaries control rare bright inputs, and when sharing the budget between intensities helps. Identify which assumption makes the assistance gap vanish. When the scaled budget also shrinks at fixed loss, separate the ambiguity of vacuum from that of a positive number. Explain why the two mechanisms compete for the same photons.
 - **Dependencies and story role:** [M03](#m03), [M06](#m06), [M09](#m09), [M15](#m15), [M24](#m24), [M28](#m28). The finite law leads to distinct joint limits, each taken after the coding limit.
 - **Conceptual connection:** A bounded lost count leaves a Poisson ambiguity. With many lost photons, the surviving ambiguity counts integer steps conditional on a fractional remainder.
-- **Sources:** [Poisson window](../science/critical-crossover.md#exact-capacity-in-the-critical-window), [optimal packet law](../science/quantum-capacity.md#when-the-alphabet-grows), [arbitrary input distributions](../science/quantum-capacity.md#arbitrary-photon-distributions) and [value of assistance](../science/quantum-capacity.md#when-assistance-has-vanishing-value).
+- **Sources:** [Poisson window](../science/critical-crossover.md#exact-capacity-in-the-critical-window), [optimal packet law](../science/quantum-capacity.md#when-the-alphabet-grows), [arbitrary input distributions](../science/quantum-capacity.md#arbitrary-photon-distributions), [value of assistance](../science/quantum-capacity.md#when-assistance-has-vanishing-value) and [the rare-pulse transition](../science/photon-efficiency.md).
 
 ### M30
 
@@ -314,5 +314,5 @@ The 12/18 allocation reflects these two bodies of work. The background phase end
 - **Central question:** Why can identical photon-number transitions coexist with different communication capacities?
 - **Understanding target:** Identify the coherent loss and gain histories within one net shift. Tensor their environment vectors with the phase tags whose overlaps are the folded harmonics. Explain why the receiver can infer the shift modulo $`J`$, how the ambiguity vanishes, and why a nonzero harmonic still gives a positive limiting rate with weak loss and displacement. Recover the no-jitter and uniform folded-law limits.
 - **Dependencies and story role:** [M04](#m04), [M05](#m05), [M21](#m21), [M25](#m25), [M27](#m27)–[M29](#m29). The model reaches a common limit for unassisted quantum transmission, two-way quantum communication and secret key.
-- **Conceptual connection:** A count shift and the environment's information within that shift are different resources. Residual phase changes the latter while leaving the receiver's photon-number transitions fixed.
+- **Conceptual connection:** A count shift and the environment's information within that shift are different resources. Residual phase changes the latter while leaving the receiver's photon-number transitions fixed. Compare the regime in which this common limit holds with the fixed-loss efficiency law, where an exact assisted coefficient is known only in restricted limits.
 - **Sources:** [Critical displacement](../science/critical-displacement.md), [phase-jitter bridge](HOLEVO_BRIDGE.md#phase-jitter-and-folded-harmonics) and [phase-tagged critical capacity](../science/phase-jitter.md#exact-capacity-at-weak-loss-and-displacement).

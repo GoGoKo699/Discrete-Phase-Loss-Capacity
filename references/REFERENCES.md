@@ -235,3 +235,16 @@ Charles H. Bennett, Gilles Brassard, Sandu Popescu, Benjamin Schumacher, John A.
 - DOI: [10.1103/PhysRevLett.76.722](https://doi.org/10.1103/PhysRevLett.76.722)
 - Author manuscript: [arXiv:quant-ph/9511027](https://arxiv.org/abs/quant-ph/9511027)
 - Role: recurrence distillation above Bell fidelity one half. A fixed number of rounds reaches the positive one-way hashing regime, with [one-way coding](#dw2005) providing the final rate.
+
+## HHWY2008
+
+Patrick Hayden, Michał Horodecki, Andreas Winter and Jon Yard, **A decoupling approach to the quantum capacity**, *Open Systems & Information Dynamics* **15**, 7–19 (2008).
+
+- [DOI 10.1142/S1230161208000043](https://doi.org/10.1142/S1230161208000043) · [arXiv:quant-ph/0702005v2](https://arxiv.org/abs/quant-ph/0702005v2)
+- Theorem II gives the second-moment decoupling strategy. The appendix uses Uhlmann's theorem to construct the decoder. The [finite-block proof](../science/finite-block.md) evaluates the Haar moment for the projected fixed-energy sector.
+
+## FvdG1998
+
+Christopher A. Fuchs and Jeroen van de Graaf, **Cryptographic Distinguishability Measures for Quantum Mechanical States**, [arXiv:quant-ph/9712042v2](https://arxiv.org/abs/quant-ph/9712042v2) (1998).
+
+- Theorem 1, Eq. (46), bounds one minus the root fidelity by half the trace norm. This is the convention in the [uniform error estimate](../science/finite-block.md#protect-every-reference-input).

@@ -121,6 +121,12 @@ When $`Jq_J\to\infty`$, choose the budget $`e q_JJ^2`$. Two neighboring allowed 
 
 The [packet theorem](quantum-capacity.md) expresses the rate as the difference of the corresponding integer ambiguities. For vanishing loss, the receiver ambiguity goes to zero. At fixed partial loss below one half, it persists and has to be subtracted. A predetermined schedule can concentrate energy into brighter transmissions, so the limiting capacity uses the best average of packet rates at the stated mean cost.
 
+## Two ways to spend a small budget
+
+With fixed loss below one half, very dim signals on every use can reveal too much to the environment. A known schedule of bright packets avoids that problem by keeping adjacent number levels partly indistinguishable on the active uses. Even with just one photon on average, this achieves a rate of order $`1/J^2`$.
+
+A different strategy makes the *location* of a pulse carry information. At a fixed alphabet size, spreading one protected pulse across more slots increases the number of bits available whenever no photon is lost. That gain grows logarithmically with the number of slots. As the alphabet grows, the chance of avoiding loss falls exponentially. The [shrinking-budget theorem](photon-efficiency.md) shows where the logarithmic gain catches up. A known schedule of active transmissions and a coherent superposition of potential pulse locations therefore have different efficiencies.
+
 ## Boundaries of the result
 
 The exact phase atoms, their independence across uses and the known alphabet are part of the channel. A phase common to many uses creates a memory channel with different protected subspaces and different capacities. A separately transmitted noiseless reference or additional optical degree of freedom also changes the resource model.
