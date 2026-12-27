@@ -74,7 +74,7 @@ The mean of two copies of the projector onto a uniform unit vector is the sum of
 
 ```math
 \begin{aligned}
-\mathbb E\|X-\pi_R\otimes\Omega_F\|_2^2
+\mathbb E\left\|X-\pi_R\otimes\Omega_F\right\|_2^2
 &=\frac{(db_2-f_2)(kd-1)}{k(d^2-1)}\\
 &\le b_2,
 \end{aligned}
