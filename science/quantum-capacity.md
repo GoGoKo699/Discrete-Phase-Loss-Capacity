@@ -19,6 +19,8 @@ Q(\eta,J,E)
 
 The optimization ranges over all laws on nonnegative integers. For $`\eta\le1/2`$ the capacity is zero. At equality the two conditional entropies coincide. At zero loss the expression reduces to the [lossless value](rate_energy.md#theorem-4-exact-lossless-benchmark) $`g(E/J)`$.
 
+For a concrete block length and worst-case error at the operating point below, see [finite-block delivery](finite-block.md).
+
 **Example.** Let $`J=2`$, $`\eta=3/4`$ and take vacuum or two photons with equal probabilities. The receiver sees probabilities $`(17,6,9)/32`$ for counts zero through two. The lost counts have probabilities $`(25,6,1)/32`$. The coherent information is their entropy difference, about **0.56501 qubits per use**. The environment alone leaves 0.73647 bits of uncertainty about the input. The receiver's ambiguity costs the remaining 0.17146 bits. This example spends one mean photon and gives a feasible rate.
 
 ### A degradable extension for the upper bound
@@ -257,6 +259,8 @@ For $`q_0\lt1/2`$, the best rate per scaled photon is achieved at a positive fin
 ```
 
 The integer entropy bound and $`f(a)=O(a\log(1/a))`$ at small positive $`a`$ imply $`D(x)=o(x)`$ as $`x\downarrow0`$. The large-variance formula also gives $`D(x)/x\to0`$ as $`x\to\infty`$, including at $`q_0=0`$. Since the rate is positive somewhere, continuity gives a maximizer $`x_*\gt0`$ of $`D(x)/x`$. No schedule can earn more than this ratio times its mean cost. For $`0\le e\le x_*`$ the upper bound is attained in the limit by using intensity $`x_*`$ on a fraction $`e/x_*`$ of uses and vacuum on the rest. Thus $`A(e)`$ is exactly linear near zero even though the single-intensity rate divided by the budget tends to zero.
+
+The linear segment concerns the limiting curve at fixed scaled energy. If the budget shrinks while the alphabet grows, [a second mechanism](photon-efficiency.md) can dominate. A pulse containing $`J`$ photons and a vacuum input can both leave the environment empty. The entropy of that ambiguity changes the rate per photon.
 
 ### Inverting the rate curve
 

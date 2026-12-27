@@ -17,6 +17,7 @@ python verification/check_theorem.py
 python verification/check_critical_displacement.py
 python verification/check_phase_jitter.py
 python verification/check_quantum_capacity.py
+python verification/check_photon_efficiency.py
 ```
 
 The base theorem checker uses the fixed seed `20261105`, takes about one second
@@ -24,6 +25,21 @@ in the recorded environment, and writes `verification/results.json`. An
 alternative output path can be supplied with `--output`. No network or
 external data are needed after installing the dependencies. The base checker
 stops at the first failed check and records **159 checks** on a successful run.
+
+## Shrinking budgets and finite blocks
+
+[check_photon_efficiency.py](check_photon_efficiency.py) tests the [rare-pulse transition](../science/photon-efficiency.md) and the [finite block](../science/finite-block.md). The two parts check different quantities.
+
+- At 75% transmission, the fixed-alphabet check uses explicit vacuum posteriors. Omitting Bob's ambiguity changes the leading coefficient at two phases from 0.25 to 0.28125. Numerical quadrature gives a bright-packet slope of 3.41080346 at scaled intensity 0.2042. At the much smaller budget specified by $`t=12`$ and $`J=24`$, the binary rate divided by scaled energy is 12.05309123. The calculation uses decimal arithmetic and a short logarithm series to retain the tiny pulse weight. The chosen packet is illustrative.
+- The packet-label check directly marginalizes all losses and packet offsets for 54 choices of alphabet, width, residue and prior. It compares the conditional entropy with the cost of the geometric error distribution in the proof.
+- For the finite code, the script contracts the Haar moments through a projected three-slot isometry at three code dimensions. Omitting the squared mean fails this comparison. It also calculates the two 4,000-slot tail bounds with 60-digit decimal arithmetic and separately sums the active-slot trinomial probabilities in log space.
+
+| Tail | Natural log bound per mode | Direct probability |
+|---|---:|---:|
+| Receiver lower tail | −0.01125027 | $`1.135\times10^{-21}`$ |
+| Environment upper tail | −0.01113973 | $`1.770\times10^{-21}`$ |
+
+Using the weaker exponent −0.0111 on each side gives a bound of 0.00003606 on worst-case trace distance after restricting the code. The proof uses the exponential bounds. The direct probability sums check the signs, multiplicities and information thresholds. No 4,000-mode encoder matrix is constructed.
 
 ## Quantum capacity and number packets
 
@@ -227,7 +243,7 @@ second-moment identity, which requires only finite mean. The adaptive capacity
 bound and reverse hashing likewise rely on their stated information-theoretic
 theorems, not on these simulations.
 
-These checks concern one use at a time and selected finite priors. The limits of
+The capacity checks use selected finite priors. The delivery checks use a small projected isometry and the count statistics of a fixed block. The limits of
 capacity as loss and alphabet size vary follow from the exact theorem. Efficient
 recovery hardware and correlated phases lie outside the tested models. The
 leading unassisted energy constant follows by inverting the analytically
@@ -235,7 +251,7 @@ optimized limiting curve.
 
 ## Hosted mathematical display
 
-The [browser collector](hosted/capture_hosted_math.cjs) compares the mathematical expressions in a pinned Git revision with their actual rendering on GitHub. It inspects every tracked Markdown page at widths of 1440 and 760 pixels, including formulas in tables. The [text contract](hosted/math-contract.json) adds explicit expected text for the overview and repaired model displays.
+The [browser collector](hosted/capture_hosted_math.cjs) compares the mathematical expressions in a pinned Git revision with their actual rendering on GitHub. It inspects every tracked Markdown page at widths of 1440 and 760 pixels, including formulas in tables. The [text contract](hosted/math-contract.json) adds explicit expected text for the overview, the photon-efficiency and delivery bounds, and repaired model displays.
 
 The source and hosted sides have different roles. MathJax compiles the source into an expected MathML structure; Chromium reads the MathML actually supplied by GitHub. The collector compares symbols, scripts, fractions, labels, expression counts and bounded display geometry, then saves the HTML, screenshots, inventories and report. Inspect the screenshots as well: a structural pass does not establish visual legibility or scientific correctness.
 

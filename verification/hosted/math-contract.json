@@ -163,6 +163,49 @@
         "K",
         "M"
       ]
+    },
+    {
+      "path": "README.md",
+      "index": 38,
+      "source_sha256": "e77b5be592a9ed68467ee2ac8f20d9c6f0edeaeb75ca57298d1ddf2ad7426611",
+      "required_text": [
+        "Q",
+        "max",
+        "qJηJ",
+        "log2",
+        "1/e"
+      ]
+    },
+    {
+      "path": "science/photon-efficiency.md",
+      "index": 14,
+      "source_sha256": "a54b23f6a6d3867f8a7837909c065fe0f3692c9dca8c368d3ac1ca5023b03bca",
+      "required_text": [
+        "Q(η,J,E)",
+        "max",
+        "a,t",
+        "o(1+t)"
+      ]
+    },
+    {
+      "path": "science/photon-efficiency.md",
+      "index": 122,
+      "source_sha256": "836d96757904cdfd7f0226ebfdf5daac00d9a97db9904ff9285251bc43a48c32",
+      "required_text": [
+        "Δ",
+        "zt",
+        "(1−z)a",
+        "o(1+t)"
+      ]
+    },
+    {
+      "path": "science/finite-block.md",
+      "index": 75,
+      "source_sha256": "c40a5cfe7592e0cd845634c219e0a46ba012a2c8adf50f91d0e3f060f8b36821",
+      "required_text": [
+        "4×10",
+        "−5"
+      ]
     }
   ]
 }

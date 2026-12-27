@@ -187,3 +187,4 @@ The function $`f`$ is continuous, strictly increasing, and concave on the nonneg
 
 [The critical crossover](critical-crossover.md) uses fixed number-residue subspaces to approach the environment entropy bound without assistance, then takes the joint loss and alphabet-size limit at linear energy.
 
+[Photon efficiency](photon-efficiency.md) keeps the loss fixed and lets the scaled budget shrink at any speed, still taking the coding limit first. [Finite-block delivery](finite-block.md) gives a separate guarantee without that coding limit, with a fixed total photon count and worst-case reference error.
